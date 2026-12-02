@@ -33,8 +33,7 @@
 - Internal camera
 - iMessage and FaceTime
 - AirDrop, confirmed with a real M1 MacBook Air
-
-**Not tested:** HDMI output.
+- HDMI output
 
 ## EFI configuration
 
