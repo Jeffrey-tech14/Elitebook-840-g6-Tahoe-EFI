@@ -36,27 +36,15 @@
 			<string>AppleBacklightDisplay</string>
 			<key>IOProviderMergeProperties</key>
 			<dict>
-				<key>DisplayProductID</key>
-				<integer>40980</integer>
 				<key>DisplayProductName</key>
 				<string>Unknown Display</string>
-				<key>DisplayVendorID</key>
-				<integer>1552</integer>
-				<key>IODisplayConnectFlags</key>
-				<data>
-				AAgAAA==
-				</data>
 				<key>IODisplayEDID</key>
 				<data>
-				AP///////wAGEBSgAAAAAAoWAQSlHRJ4Am+xp1VMniUM
+				AP///////wAGEGWMAAAAAAAdAQSlHxF4Ct5Qo1RMmSYP
 				UFQAAAABAQEBAQEBAQEBAQEBAQEBODaAoHA4IEAYMDwA
-				Na4QAAAZAAAA/ABDb2xvciBMQ0QKICAgAAAAAwADJqIE
-				LFwUBwuvAAAAAAAAAwAZUf9koPQUCjv0AQEAAH4=
+				Na4QAAAZAAAA/gBSMTQwTlZGQSBSMSAKAAAAAwADJqIE
+				LFwUBwuvAAAAAAAAAwAZUf9koPQUCjv0AQEAAK4=
 				</data>
-				<key>IODisplayGUID</key>
-				<integer>436849163854938112</integer>
-				<key>IODisplayPrefsKey</key>
-				<string>IOService:/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/AppleBacklightDisplay-610-a014</string>
 			</dict>
 		</dict>
 	</dict>

@@ -1,6 +1,6 @@
 # HP EliteBook 840 G6 (i5-8365U) on macOS Tahoe 26.7.3
 
-**Working OpenCore EFI for macOS Tahoe 26.7.3 (25G342). Everything on this build works, including AirDrop, iMessage, FaceTime, and the internal digital microphone.**
+**Working OpenCore EFI for macOS Tahoe 26.7.3 (25G342). Everything works, including sound, the internal microphone, AirDrop, iMessage, and FaceTime. This build uses SimpleHDA and requires no macOS root patches, so the setup is fully vanilla.**
 
 ![macOS desktop](Images/Screenshot%202026-11-26%20at%2009.18.46.png)
 
@@ -40,7 +40,7 @@
 - OpenCore 1.0.8
 - macOS Tahoe 26.7.3 (25G342)
 - SMBIOS: `MacBookPro16,3`
-- SIP: custom `csr-active-config=03080000` (`AMFI` and filesystem protections reduced for the root patch)
+- SIP: no macOS root-patch or system-volume modification is required
 - Secure Boot, TPM, and VT-d are disabled in firmware; CFG Lock is not available
 
 ### iGPU properties
@@ -73,6 +73,7 @@ The `-itlawdl*` arguments configure ForbiddenItlwm's AWDL behavior for AirDrop.
 | SMCLightSensor         | 1.3.8                   |
 | WhateverGreen          | 1.7.1                   |
 | AppleALC               | 1.9.8                   |
+| SimpleHDA              | 1.0.3                   |
 | CPUFriend              | 1.2.7                   |
 | ECEnabler              | 1.0.4                   |
 | RestrictEvents         | 1.1.6                   |
@@ -92,7 +93,7 @@ The `-itlawdl*` arguments configure ForbiddenItlwm's AWDL behavior for AirDrop.
 | IntelBTPatcher         | 2.5.3                   |
 | BlueToolFixup          | 2.7.2                   |
 | BTLEAdvFixup           | 0.9.1                   |
-| TGLDmicJK              | 0.6.5 patched           |
+| TGLDmicJK              | 0.6.6                   |
 | RealtekUVCFix          | 0.1.0 patched           |
 
 ## Installation notes
@@ -103,23 +104,27 @@ The `-itlawdl*` arguments configure ForbiddenItlwm's AWDL behavior for AirDrop.
 4. Confirm that `SystemProductName` is `MacBookPro16,3`.
 5. Install macOS Tahoe using the Dortania OpenCore Install Guide for a Whiskey Lake laptop.
 6. Boot with the documented boot arguments.
-7. Enable the necessary SIP/root-patch setup only if you understand the security tradeoffs.
+7. No root-patch or system-volume modification is required.
+8. Make sure to follow installation notes from the providers of the other kexts
 
-## Speakers
+## Sound and internal microphone
 
-Tahoe removed the legacy AppleHDA implementation used by older root installations. The speaker setup uses:
+Audio uses SimpleHDA rather than macOS root patches. Speakers and the internal digital microphone both work with no OpenCore Legacy Patcher installation, no AMFI/filesystem modification, and no changes to the macOS system volume.
 
+The build uses the following audio components:
+
+- SimpleHDA
 - AppleALC 1.9.8
 - Layout ID `18` (`alcid=18`)
-- An OpenCore Legacy Patcher root patch applied through MyKextInstaller
+- TGLDmicJK 0.6.6 for the Intel DSP digital microphone
 
-This is the only root patching needed for the build.
+This is a fully vanilla macOS configuration: no root patches are needed.
 
 ## Internal microphone
 
 The internal mic is behind the Intel audio DSP rather than directly behind the ALC codec. TGLDmicEx boots the DSP firmware and injects mic samples into AppleHDA through a Lilu hook.
 
-The patched build fixes three issues found on this machine:
+TGLDmicJK fixes three issues found on this machine without requiring any macOS root patch:
 
 1. **Mic detection:** the upstream kext matched the engine name `DevShortNameIMic`, while this layout exposes a different engine name. The patch identifies the engine with the `InternalMic` selector instead.
 2. **DSP power state:** BAR4 can return HDA registers where DSP registers are expected, leaving the core-power register frozen at `0x001c003c`. The patch sets `PPCTL.GPROCEN` (bit 30) before touching the DSP, allowing the cores to power up and firmware to boot.
@@ -144,12 +149,10 @@ ForbiddenItlwm 0.5.4 provides native-style Wi-Fi, AirDrop, and Continuity suppor
 ## Resources
 
 - [Dortania OpenCore Install Guide](https://dortania.github.io/OpenCore-Install-Guide/)
-- [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher)
 - [ForbiddenItlwm](https://github.com/OpenIntelWireless/Forbidden-Intel)
 - [TGLDmicEx](https://github.com/qqaoshi888/TGLDmicEx)
 - [labrouss/TGLDmic](https://github.com/labrouss/TGLDmic)
 - [RealtekUVCFix](https://github.com/trungkiengrxer/RealtekUVCFix)
-- [MyKextInstaller](https://github.com/laobamac/MyKextInstaller)
 
 ## Credits
 
@@ -157,4 +160,3 @@ ForbiddenItlwm 0.5.4 provides native-style Wi-Fi, AirDrop, and Continuity suppor
 - trungkiengrxer for RealtekUVCFix
 - the ForbiddenItlwm project
 - Dortania
-- OpenCore Legacy Patcher
